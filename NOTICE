@@ -1,0 +1,29 @@
+LunarBot USD assets and controller geometry originate from the private
+DsslRobot/srb_assets repository, commit 3b16c05259912deeecd4df657c52af581ac27825.
+Source controller: srb/core/action/term/mobile/four_wheel_steer.py
+Source configuration: srb/assets/robot/mobile_manipulation/lunarbot.py
+Model: assets/srb_assets/robot/mobile_manipulation/lunarbot/
+Upstream code is MIT/Apache-2.0 dual licensed; MIT license is retained here.
+Third-party robot/CAD assets retain their original rights and attribution.
+This migration does not grant additional rights to third-party models.
+
+Original LunarBot decal textures recovered from DsslRobot/LunarBot_Sim,
+commit a981c2eb0b1395ce3f28ace4fd385eff74e2f9a6.
+Source: assets/USD_Assets/robots/lunarbot/configuration/materials/textures/
+Git LFS objects verified against their SHA-256 identifiers.
+See assets/lunarbot/textures/source.json for individual file provenance.
+Original marks and third-party rights remain with their respective owners.
+
+Lunar environment (2026-11-07)
+------------------------------
+The user supplied Project/LunarSim-Env.zip as a scene reference. Its unchanged
+contents are retained in assets/lunar_reference/. Eleven rock5000-family meshes
+and their albedo, normal and roughness maps are normalized for this project's
+collision envelopes in assets/lunar/rocks/. Supply of this reference does not
+establish a separate redistribution license; underlying rights remain with the
+original creators. Input hashes and transformations are in assets/lunar/source.json.
+
+The reference's NVIDIA vMaterials Rough_Gravel material and required textures are
+cached in assets/lunar/materials/ and used through MDL only. NVIDIA's complete
+copyright, permission terms and disclaimer are retained in Rough_Gravel.mdl.
+Exact download URLs and hashes are recorded in materials/source.json.
