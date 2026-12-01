@@ -2,119 +2,53 @@
   "tasks": [
     {
       "id": "battery",
-      "title": "Battery delivery and insertion",
-      "description": "Grasp the battery handle, lift clear of the supply rack, lower the carried assembly beneath the gantry, and insert it into the receiving fixture.",
+      "title": "Low ceiling \u00b7 battery insertion",
+      "description": "Grasp the battery, lower the carried assembly beneath an overhead beam while driving, then insert and release it in the receiving rack.",
+      "presentation": null,
       "chapters": [
         {
           "title": "Grasp the object",
           "phase": "GRASP",
-          "simulation_time_s": 21.2,
-          "video_time_s": 23.2
+          "simulation_time_s": 19.8,
+          "video_time_s": 21.8
         },
         {
           "title": "Carry through",
           "phase": "CARRY",
-          "simulation_time_s": 29.2,
-          "video_time_s": 31.2
+          "simulation_time_s": 28.3,
+          "video_time_s": 30.3
+        },
+        {
+          "title": "Avoid the obstacle",
+          "phase": "PASSAGE",
+          "simulation_time_s": 37.458333333333336,
+          "video_time_s": 39.458333333333336
         },
         {
           "title": "Install",
           "phase": "INSTALL",
-          "simulation_time_s": 60.2,
-          "video_time_s": 62.2
+          "simulation_time_s": 63.9,
+          "video_time_s": 65.9
         },
         {
           "title": "Release",
           "phase": "RELEASE",
-          "simulation_time_s": 66.8,
-          "video_time_s": 68.8
+          "simulation_time_s": 70.5,
+          "video_time_s": 72.5
         }
       ],
-      "duration_s": 72.2,
-      "transport": {
-        "duration_s": 28.900000000000002,
-        "simultaneous_motion_s": 25.799999999999997,
-        "simultaneous_fraction": 0.8927335640138406,
-        "stationary_s": 0.10000000000000142,
-        "stationary_fraction": 0.0034602076124567965,
-        "arm_only_s": 0.30000000000000426,
-        "base_only_s": 2.6999999999999993
-      },
-      "loaded_base_path_m": 7.5424500863609865,
-      "payload_position_error_m": 0.001659966319415449,
-      "payload_orientation_error_rad": 0.007361922986484198,
+      "duration_s": 75.9,
+      "loaded_base_path_m": 7.53832898331143,
+      "payload_position_error_m": 0.001809222914307622,
+      "payload_orientation_error_rad": 0.007649636650461302,
       "strict_task_success": true,
-      "grasp_events": [
-        {
-          "event": "attached",
-          "time_s": 23.0,
-          "robot": 0,
-          "position_error_m": 0.0006209900420261644,
-          "orientation_error_rad": 0.0015594379614638412,
-          "jaw_opening_m": 0.022603618463826126,
-          "handle_width_m": 0.022,
-          "relative_transform": [
-            [
-              0.9999987846651982,
-              -0.00018215498095147165,
-              0.001548382281317445,
-              0.0003378881774009912
-            ],
-            [
-              0.00018220809420077975,
-              0.9999999828166036,
-              -3.416141879200552e-05,
-              -0.00047637384240672986
-            ],
-            [
-              -0.001548376032038345,
-              3.444350505910112e-05,
-              0.9999988006719349,
-              -0.00021101699964498621
-            ],
-            [
-              0.0,
-              0.0,
-              0.0,
-              1.0
-            ]
-          ],
-          "grasp_frame": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              0.0,
-              1.0
-            ]
-          ],
-          "pose_jump_m": 4.577566798522237e-16
-        }
-      ],
       "forbidden_collisions": 0,
-      "physics_frames": 8664,
-      "source": "results/video/coordinated_tasks_v1/battery",
-      "video_sha256": "a14a8cf8cff70027a53439644fc9474efd6099f83364edac6bfa4132d6a2b294",
-      "report_sha256": "dc562998caab7e4c31766796ac17fcb668f40c3a0f744763b7369ec821a11c92",
-      "telemetry_sha256": "0e6462e58c21bf9b6e9e90b81b1bd1566bfe3af944efe0d31364f0a973ae70a2",
-      "controller": "Frozen PPO approach + coordinated task trajectory + nearest feasible wheel steering; full carried-geometry checks",
+      "physics_frames": 9108,
+      "source": "results/video/distinct_tasks_v2/battery",
+      "video_sha256": "682d37fda3050b2f3a6fccaf3cf456b5093ecb763f0df15d8c14c504175e0c2a",
+      "report_sha256": "7be8bd05f02f7b719180ed90db2dd2583cf71e79a6f9f4944fe9fbfd56585ba0",
+      "telemetry_sha256": "e5a1e7e62a690da2b47a039a2d4e713d8c24073393e1e50fcd9ce039ebdff34e",
+      "controller": "Frozen PPO approach + coordinated task trajectory + nearest feasible wheel steering; full carried-geometry checks; progress-coupled joint path from USD kinematics, rate-limited references and physical position drives during battery transport",
       "grasp_model": "gated kinematic rigid attachment; no contact-force or payload-dynamics claim",
       "execution_parameters": {
         "physics_dt": 0.008333333333333333,
@@ -131,199 +65,116 @@
         },
         "base_control": "wheel_drive"
       },
-      "motion_metrics": {
-        "measurement_hz": 10,
-        "base_speed_threshold_m_s": 0.025,
-        "arm_joint_rate_norm_threshold_rad_s": 0.05,
-        "all_motion": {
-          "duration_s": 72.1,
-          "simultaneous_motion_s": 39.3,
-          "simultaneous_fraction": 0.5450762829403606,
-          "stationary_s": 4.799999999999981,
-          "stationary_fraction": 0.06657420249653234,
-          "arm_only_s": 19.00000000000003,
-          "base_only_s": 8.999999999999993
-        },
-        "loaded_transport": {
-          "duration_s": 28.900000000000002,
-          "simultaneous_motion_s": 25.799999999999997,
-          "simultaneous_fraction": 0.8927335640138406,
-          "stationary_s": 0.10000000000000142,
-          "stationary_fraction": 0.0034602076124567965,
-          "arm_only_s": 0.30000000000000426,
-          "base_only_s": 2.6999999999999993
-        },
-        "operation": {
-          "duration_s": 8.699999999999996,
-          "simultaneous_motion_s": 4.899999999999999,
-          "simultaneous_fraction": 0.5632183908045978,
-          "stationary_s": 0.5999999999999943,
-          "stationary_fraction": 0.06896551724137868,
-          "arm_only_s": 2.8000000000000043,
-          "base_only_s": 0.3999999999999986
-        },
-        "phase_breakdown": {
-          "APPROACH": {
-            "duration_s": 6.5,
-            "simultaneous_motion_s": 5.699999999999999,
-            "simultaneous_fraction": 0.8769230769230768,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 0.10000000000000053,
-            "base_only_s": 0.6999999999999997
-          },
-          "STOW": {
-            "duration_s": 3.9999999999999982,
-            "simultaneous_motion_s": 0.10000000000000053,
-            "simultaneous_fraction": 0.025000000000000144,
-            "stationary_s": 0.09999999999999787,
-            "stationary_fraction": 0.024999999999999478,
-            "arm_only_s": 3.8,
-            "base_only_s": 0.0
-          },
-          "DOCK": {
-            "duration_s": 5.6,
-            "simultaneous_motion_s": 0.09999999999999964,
-            "simultaneous_fraction": 0.017857142857142794,
-            "stationary_s": 0.29999999999999893,
-            "stationary_fraction": 0.05357142857142838,
-            "arm_only_s": 0.09999999999999964,
-            "base_only_s": 5.100000000000001
-          },
-          "PREGRASP": {
-            "duration_s": 2.0000000000000018,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 2.0000000000000018,
-            "base_only_s": 0.0
-          },
-          "ALIGN": {
-            "duration_s": 4.599999999999998,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.1999999999999993,
-            "stationary_fraction": 0.043478260869565084,
-            "arm_only_s": 4.399999999999999,
-            "base_only_s": 0.0
-          },
-          "GRASP": {
-            "duration_s": 1.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 1.6999999999999993,
-            "stationary_fraction": 0.9444444444444436,
-            "arm_only_s": 0.10000000000000142,
-            "base_only_s": 0.0
-          },
-          "LIFT": {
-            "duration_s": 1.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 1.8000000000000007,
-            "base_only_s": 0.0
-          },
-          "CLEAR": {
-            "duration_s": 2.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.10000000000000142,
-            "stationary_fraction": 0.03571428571428621,
-            "arm_only_s": 2.6999999999999993,
-            "base_only_s": 0.0
-          },
-          "CARRY": {
-            "duration_s": 28.900000000000002,
-            "simultaneous_motion_s": 25.799999999999997,
-            "simultaneous_fraction": 0.8927335640138406,
-            "stationary_s": 0.10000000000000142,
-            "stationary_fraction": 0.0034602076124567965,
-            "arm_only_s": 0.30000000000000426,
-            "base_only_s": 2.6999999999999993
-          },
-          "PREPLACE": {
-            "duration_s": 2.1000000000000014,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.5,
-            "stationary_fraction": 0.23809523809523794,
-            "arm_only_s": 1.6000000000000014,
-            "base_only_s": 0.0
-          },
-          "INSTALL": {
-            "duration_s": 6.599999999999994,
-            "simultaneous_motion_s": 4.899999999999999,
-            "simultaneous_fraction": 0.7424242424242429,
-            "stationary_s": 0.09999999999999432,
-            "stationary_fraction": 0.015151515151514304,
-            "arm_only_s": 1.2000000000000028,
-            "base_only_s": 0.3999999999999986
-          },
-          "RELEASE": {
-            "duration_s": 1.7999999999999972,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 1.6999999999999886,
-            "stationary_fraction": 0.9444444444444396,
-            "arm_only_s": 0.10000000000000853,
-            "base_only_s": 0.0
-          },
-          "WITHDRAW": {
-            "duration_s": 3.6000000000000085,
-            "simultaneous_motion_s": 2.700000000000003,
-            "simultaneous_fraction": 0.749999999999999,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 0.8000000000000114,
-            "base_only_s": 0.09999999999999432
-          }
-        }
-      },
-      "passage_diagnostic": {
+      "passage": {
         "passed": true,
+        "reasons": [],
+        "task": 1,
+        "scenario": "overhead",
+        "metrics": {
+          "corridor_y_m": [
+            -1.75,
+            1.75
+          ],
+          "duration_s": 14.749999999999998,
+          "base_speed_p10_m_s": 0.22900943433414975,
+          "simultaneous_local_shape_time_s": 12.258333333333333,
+          "simultaneous_local_shape_fraction": 0.8310734463276837,
+          "longest_base_pause_s": 0.0,
+          "longest_simultaneous_interval_s": 4.975000000000037,
+          "tcp_excursion_in_base_m": [
+            0.10014115511847965,
+            0.09910964211405243,
+            0.3023170543998752
+          ],
+          "wrist_yaw_span_deg": 13.603416430051942,
+          "yaw_definition": "Unwrapped atan2(R_relative[1,0], R_relative[0,0]); nominal grasp rotation defines zero",
+          "thresholds": {
+            "base_m_s": 0.08,
+            "local_tcp_m_s": 0.025,
+            "local_angular_rad_s": 0.12
+          }
+        },
+        "geometry_reference": {
+          "fixed_entry_shape": {
+            "interference_frames": 322,
+            "first": {
+              "time_s": 43.475,
+              "a": "/World/Task/Payload/Enclosure",
+              "b": "/World/envs/env_0/obstacles/obstacle_100"
+            },
+            "last": {
+              "time_s": 46.15,
+              "a": "/World/Task/Payload/CoolingFin0",
+              "b": "/World/envs/env_0/obstacles/obstacle_100"
+            }
+          },
+          "fixed_wrist_at_actual_tcp": {
+            "interference_frames": 0,
+            "first": null,
+            "last": null
+          }
+        },
         "actual_forbidden_collisions": 0,
-        "actual_frames_checked": 8664,
-        "reference_frames_tested": 3468,
-        "reference_interference_frames": 236,
-        "reference_interference_duration_s": 1.9666666666666666,
-        "first_interference": {
-          "time_s": 42.28333333333333,
-          "a": "/World/Task/Payload/Enclosure",
-          "b": "/World/envs/env_0/obstacles/obstacle_100"
+        "acceptance": {
+          "base_speed_p10_m_s_min": 0.08,
+          "longest_base_pause_s_max": 0.3,
+          "simultaneous_local_shape_fraction_min": 0.6,
+          "battery_lowering_m_min": 0.25,
+          "connector_retraction_m_min": 0.4,
+          "beam_yaw_span_deg_min": 85
         },
-        "last_interference": {
-          "time_s": 44.24166666666667,
-          "a": "/World/Task/Payload/CoolingFin0",
-          "b": "/World/envs/env_0/obstacles/obstacle_100"
-        },
-        "reference": "Carry-entry robot arm and payload transported rigidly by each measured chassis pose",
-        "scope": "Same-route geometry; demonstrates that retaining the entry shape would intersect the overhead structure"
+        "scope": "Measured local arm motion during physical base translation; reference checks are same-route geometric diagnostics"
       },
+      "passage_video_interval_s": [
+        39.458333333333336,
+        54.208333333333336
+      ],
+      "poster_video_time_s": 46.791666666666664,
       "video_rendering": {
         "file": "media/task-battery.mp4",
-        "raw": "results/video/coordinated_tasks_v1/battery/video_raw.mp4",
+        "raw": "results/video/distinct_tasks_v2/battery/video_raw.mp4",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": 2346,
-        "raw_frames": 2166,
-        "duration_s": 78.2,
-        "physics_steps": 8664,
+        "frames": 2457,
+        "raw_frames": 2277,
+        "duration_s": 81.9,
+        "physics_steps": 9108,
         "frozen_intro_s": 2,
         "frozen_outro_s": 4,
         "capture": "live every four physics steps; no trajectory replay or time scaling",
         "native_render_width": 1280,
         "native_render_height": 720,
-        "presentation_resolution": "Native 1280x720 render, Lanczos upsampled for 1920x1080 HUD",
-        "detail_view": "Same physical state, separate camera render; no extra physical steps"
+        "presentation_resolution": "Native 1280x720 with FXAA; 1920x1080 caption canvas",
+        "camera": "One fixed low oblique view through the overhead passage",
+        "anti_aliasing": "FXAA",
+        "detail_view": null,
+        "camera_switches": 0,
+        "passage_appearance": "Fitted access panels, vents, fasteners and safety markings; physical passage colliders unchanged"
+      },
+      "render_stability": {
+        "passed": true,
+        "failed": [],
+        "frames_decoded": 2457,
+        "camera_switches": 0,
+        "measured": {
+          "all_frame_global_luminance_max_step": 0.0006245623249299115,
+          "frozen_completion_mean_absolute_pixel_step": 0.00016024142678361386,
+          "frozen_completion_p95_absolute_pixel_step": 0.0003357055247761309,
+          "frozen_completion_global_luminance_max_step": 0.0003039836883544922
+        },
+        "upper_limits": {
+          "all_frame_global_luminance_max_step": 0.02,
+          "frozen_completion_mean_absolute_pixel_step": 0.005,
+          "frozen_completion_p95_absolute_pixel_step": 0.005,
+          "frozen_completion_global_luminance_max_step": 0.002
+        },
+        "scope": "Luminance and pixel-change checks on the rendered scene with captions excluded; complemented by visual review of moving task segments"
       },
       "self_collision_check": {
         "passed": true,
-        "frames_checked": 8664,
-        "saved_physics_frames": 8664,
+        "frames_checked": 9108,
+        "saved_physics_frames": 9108,
         "robot_colliders": 25,
         "arm_related_self_pairs": 216,
         "collisions": []
@@ -339,134 +190,80 @@
           "object_pose": 0.0
         },
         "bitwise_identical": true,
-        "baseline": "results/validation/coordinated_tasks_v1/continuous_steering/battery",
-        "baseline_report_sha256": "06855a2fd5c4f766db4912e8b396e9de2ac6a5dc0028fac19081e1b8633e2040",
-        "recording_report_sha256": "dc562998caab7e4c31766796ac17fcb668f40c3a0f744763b7369ec821a11c92",
-        "baseline_duration_s": 72.2,
-        "recording_duration_s": 72.2
+        "baseline": "results/validation/distinct_tasks_v2/accepted_baselines/battery",
+        "baseline_report_sha256": "302fd48894ef97f37f1703450547e3496518884a044a66a176ddf5619e6b0678",
+        "recording_report_sha256": "7be8bd05f02f7b719180ed90db2dd2583cf71e79a6f9f4944fe9fbfd56585ba0",
+        "baseline_duration_s": 75.9,
+        "recording_duration_s": 75.9
+      },
+      "carry_kinematics": {
+        "passed": true,
+        "control_frames_checked_online": 340,
+        "finite_difference_states": 30,
+        "finite_difference_step_rad": 1e-05,
+        "max_recorded_online_position_error_m": 8.678567269271298e-07,
+        "max_recorded_online_orientation_error_rad": 1.809210516512394e-06,
+        "independent_sampled_position_error_m": 6.992511198184939e-07,
+        "independent_sampled_orientation_error_rad": 1.247192384523116e-06,
+        "max_jacobian_finite_difference_absolute_error": 2.7863573948128106e-09,
+        "scope": "USD-chain forward kinematics vs physical TCP measurements, plus central finite differences of the same joint-chain geometry"
       }
     },
     {
       "id": "beam",
-      "title": "Mobile truss assembly",
-      "description": "Carry the complete beam through the workcell, coordinate chassis approach with arm alignment, and seat the beam between its support saddles.",
+      "title": "Staggered uprights \u00b7 truss assembly",
+      "description": "Pick up the complete crossbeam, turn and retract it between offset uprights while the chassis advances, then seat it on the receiving saddles.",
+      "presentation": null,
       "chapters": [
         {
           "title": "Grasp the object",
           "phase": "GRASP",
-          "simulation_time_s": 21.2,
-          "video_time_s": 23.2
+          "simulation_time_s": 19.9,
+          "video_time_s": 21.9
         },
         {
           "title": "Carry through",
           "phase": "CARRY",
-          "simulation_time_s": 29.3,
-          "video_time_s": 31.3
+          "simulation_time_s": 28.2,
+          "video_time_s": 30.2
+        },
+        {
+          "title": "Avoid the obstacle",
+          "phase": "PASSAGE",
+          "simulation_time_s": 38.2,
+          "video_time_s": 40.2
         },
         {
           "title": "Install",
           "phase": "INSTALL",
-          "simulation_time_s": 63.4,
-          "video_time_s": 65.4
+          "simulation_time_s": 79.8,
+          "video_time_s": 81.8
         },
         {
           "title": "Release",
           "phase": "RELEASE",
-          "simulation_time_s": 71.1,
-          "video_time_s": 73.1
+          "simulation_time_s": 87.5,
+          "video_time_s": 89.5
         }
       ],
-      "duration_s": 76.5,
-      "transport": {
-        "duration_s": 29.3,
-        "simultaneous_motion_s": 26.1,
-        "simultaneous_fraction": 0.8907849829351536,
-        "stationary_s": 0.19999999999999574,
-        "stationary_fraction": 0.006825938566552755,
-        "arm_only_s": 0.6000000000000085,
-        "base_only_s": 2.399999999999995
-      },
-      "loaded_base_path_m": 7.528666963865817,
-      "payload_position_error_m": 0.0016357241258633532,
-      "payload_orientation_error_rad": 0.007546711407860845,
+      "duration_s": 92.9,
+      "loaded_base_path_m": 7.5113955315385965,
+      "payload_position_error_m": 0.0017279161436103204,
+      "payload_orientation_error_rad": 0.007115342857264086,
       "strict_task_success": true,
-      "grasp_events": [
-        {
-          "event": "attached",
-          "time_s": 23.0,
-          "robot": 0,
-          "position_error_m": 0.0006171022108471853,
-          "orientation_error_rad": 0.0015505866790958308,
-          "jaw_opening_m": 0.02260082036858116,
-          "handle_width_m": 0.022,
-          "relative_transform": [
-            [
-              0.9999987984168422,
-              -0.00014734624121771135,
-              0.0015431960201641442,
-              0.0003395361807325692
-            ],
-            [
-              0.00014739862469608685,
-              0.9999999885645503,
-              -3.3831121235112405e-05,
-              -0.00047180172201888304
-            ],
-            [
-              -0.0015431910176284265,
-              3.405854555522038e-05,
-              0.9999988087000397,
-              -0.00020720389886808022
-            ],
-            [
-              0.0,
-              0.0,
-              0.0,
-              1.0
-            ]
-          ],
-          "grasp_frame": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              0.0,
-              1.0
-            ]
-          ],
-          "pose_jump_m": 4.965068306494546e-16
-        }
-      ],
       "forbidden_collisions": 0,
-      "physics_frames": 9180,
-      "source": "results/video/coordinated_tasks_v1/beam",
-      "video_sha256": "2331acfb11f83e3b448d42faff4f57acd688c8ebb08c1a77f246f59cb1f3d8f7",
-      "report_sha256": "024468b75e834e9ef184aac6935cd04389bfba07821f7331e70175226250203a",
-      "telemetry_sha256": "0cd7ce791d3972e4b96acfc70f6b7b2b170616a8d1001b3070ba31926eeed816",
+      "physics_frames": 11148,
+      "source": "results/video/distinct_tasks_v2/beam",
+      "video_sha256": "7e5db76353bc3a3f68894946a38c8b225fdebe08cd41ccd20306dddcdefb0a29",
+      "report_sha256": "27e0aa1239e4a72029e7239541d22c35251cfb67895df47bdd92bee48c3c70a8",
+      "telemetry_sha256": "7b09838311b3bc525bb14e1d4cfe83dbc5f3d18e9a864c7e6bc71b1bd89f206d",
       "controller": "Frozen PPO approach + coordinated task trajectory + nearest feasible wheel steering; full carried-geometry checks",
       "grasp_model": "gated kinematic rigid attachment; no contact-force or payload-dynamics claim",
       "execution_parameters": {
         "physics_dt": 0.008333333333333333,
         "control_dt": 0.1,
         "solver_position_iterations": 16,
-        "actual_obstacle_count": 103,
+        "actual_obstacle_count": 102,
         "environment": {
           "theme": "lunar",
           "gravity_m_s2": 9.81,
@@ -477,199 +274,124 @@
         },
         "base_control": "wheel_drive"
       },
-      "motion_metrics": {
-        "measurement_hz": 10,
-        "base_speed_threshold_m_s": 0.025,
-        "arm_joint_rate_norm_threshold_rad_s": 0.05,
-        "all_motion": {
-          "duration_s": 76.4,
-          "simultaneous_motion_s": 42.10000000000001,
-          "simultaneous_fraction": 0.5510471204188483,
-          "stationary_s": 5.8000000000000025,
-          "stationary_fraction": 0.07591623036649217,
-          "arm_only_s": 20.199999999999996,
-          "base_only_s": 8.29999999999999
-        },
-        "loaded_transport": {
-          "duration_s": 29.3,
-          "simultaneous_motion_s": 26.1,
-          "simultaneous_fraction": 0.8907849829351536,
-          "stationary_s": 0.19999999999999574,
-          "stationary_fraction": 0.006825938566552755,
-          "arm_only_s": 0.6000000000000085,
-          "base_only_s": 2.399999999999995
-        },
-        "operation": {
-          "duration_s": 12.499999999999993,
-          "simultaneous_motion_s": 7.400000000000006,
-          "simultaneous_fraction": 0.5920000000000007,
-          "stationary_s": 1.4000000000000057,
-          "stationary_fraction": 0.11200000000000052,
-          "arm_only_s": 3.6999999999999815,
-          "base_only_s": 0.0
-        },
-        "phase_breakdown": {
-          "APPROACH": {
-            "duration_s": 6.5,
-            "simultaneous_motion_s": 5.699999999999999,
-            "simultaneous_fraction": 0.8769230769230768,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 0.10000000000000053,
-            "base_only_s": 0.6999999999999997
-          },
-          "STOW": {
-            "duration_s": 4.1,
-            "simultaneous_motion_s": 0.10000000000000053,
-            "simultaneous_fraction": 0.024390243902439157,
-            "stationary_s": 0.1999999999999993,
-            "stationary_fraction": 0.04878048780487788,
-            "arm_only_s": 3.8,
-            "base_only_s": 0.0
-          },
-          "DOCK": {
-            "duration_s": 5.6,
-            "simultaneous_motion_s": 0.09999999999999964,
-            "simultaneous_fraction": 0.017857142857142794,
-            "stationary_s": 0.29999999999999893,
-            "stationary_fraction": 0.05357142857142838,
-            "arm_only_s": 0.09999999999999964,
-            "base_only_s": 5.100000000000001
-          },
-          "PREGRASP": {
-            "duration_s": 2.0000000000000018,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 2.0000000000000018,
-            "base_only_s": 0.0
-          },
-          "ALIGN": {
-            "duration_s": 4.599999999999998,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.1999999999999993,
-            "stationary_fraction": 0.043478260869565084,
-            "arm_only_s": 4.399999999999999,
-            "base_only_s": 0.0
-          },
-          "GRASP": {
-            "duration_s": 1.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 1.6999999999999993,
-            "stationary_fraction": 0.9444444444444436,
-            "arm_only_s": 0.10000000000000142,
-            "base_only_s": 0.0
-          },
-          "LIFT": {
-            "duration_s": 1.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 1.8000000000000007,
-            "base_only_s": 0.0
-          },
-          "CLEAR": {
-            "duration_s": 2.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.10000000000000142,
-            "stationary_fraction": 0.03571428571428621,
-            "arm_only_s": 2.6999999999999993,
-            "base_only_s": 0.0
-          },
-          "CARRY": {
-            "duration_s": 29.3,
-            "simultaneous_motion_s": 26.1,
-            "simultaneous_fraction": 0.8907849829351536,
-            "stationary_s": 0.19999999999999574,
-            "stationary_fraction": 0.006825938566552755,
-            "arm_only_s": 0.6000000000000085,
-            "base_only_s": 2.399999999999995
-          },
-          "PREPLACE": {
-            "duration_s": 4.799999999999997,
-            "simultaneous_motion_s": 2.200000000000003,
-            "simultaneous_fraction": 0.4583333333333342,
-            "stationary_s": 1.1000000000000014,
-            "stationary_fraction": 0.2291666666666671,
-            "arm_only_s": 1.499999999999993,
-            "base_only_s": 0.0
-          },
-          "INSTALL": {
-            "duration_s": 7.699999999999996,
-            "simultaneous_motion_s": 5.200000000000003,
-            "simultaneous_fraction": 0.6753246753246761,
-            "stationary_s": 0.30000000000000426,
-            "stationary_fraction": 0.038961038961039536,
-            "arm_only_s": 2.1999999999999886,
-            "base_only_s": 0.0
-          },
-          "RELEASE": {
-            "duration_s": 1.8000000000000114,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 1.7000000000000028,
-            "stationary_fraction": 0.9444444444444401,
-            "arm_only_s": 0.10000000000000853,
-            "base_only_s": 0.0
-          },
-          "WITHDRAW": {
-            "duration_s": 3.5999999999999943,
-            "simultaneous_motion_s": 2.700000000000003,
-            "simultaneous_fraction": 0.750000000000002,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 0.7999999999999972,
-            "base_only_s": 0.09999999999999432
-          }
-        }
-      },
-      "passage_diagnostic": {
+      "passage": {
         "passed": true,
+        "reasons": [],
+        "task": 3,
+        "scenario": "staggered_posts",
+        "metrics": {
+          "corridor_y_m": [
+            -1.75,
+            1.75
+          ],
+          "duration_s": 27.266666666666662,
+          "base_speed_p10_m_s": 0.11399475331864722,
+          "simultaneous_local_shape_time_s": 21.049999999999997,
+          "simultaneous_local_shape_fraction": 0.7720048899755502,
+          "longest_base_pause_s": 0.0,
+          "longest_simultaneous_interval_s": 4.7916666666666945,
+          "tcp_excursion_in_base_m": [
+            0.45867818583268216,
+            0.07755313529378172,
+            0.16077943137304573
+          ],
+          "wrist_yaw_span_deg": 120.72031476444941,
+          "yaw_definition": "Unwrapped atan2(R_relative[1,0], R_relative[0,0]); nominal grasp rotation defines zero",
+          "thresholds": {
+            "base_m_s": 0.08,
+            "local_tcp_m_s": 0.025,
+            "local_angular_rad_s": 0.12
+          }
+        },
+        "geometry_reference": {
+          "fixed_entry_shape": {
+            "interference_frames": 2251,
+            "first": {
+              "time_s": 39.891666666666666,
+              "a": "/World/Task/Payload/EndPlate1",
+              "b": "/World/envs/env_0/obstacles/obstacle_100"
+            },
+            "last": {
+              "time_s": 63.475,
+              "a": "/World/Task/Payload/EndPlate0",
+              "b": "/World/envs/env_0/obstacles/obstacle_101"
+            }
+          },
+          "fixed_wrist_at_actual_tcp": {
+            "interference_frames": 90,
+            "first": {
+              "time_s": 54.166666666666664,
+              "a": "/World/Task/Payload/EndPlate1",
+              "b": "/World/envs/env_0/obstacles/obstacle_101"
+            },
+            "last": {
+              "time_s": 54.90833333333333,
+              "a": "/World/Task/Payload/EndPlate1",
+              "b": "/World/envs/env_0/obstacles/obstacle_101"
+            }
+          }
+        },
         "actual_forbidden_collisions": 0,
-        "actual_frames_checked": 9180,
-        "reference_frames_tested": 3516,
-        "reference_interference_frames": 568,
-        "reference_interference_duration_s": 4.733333333333333,
-        "first_interference": {
-          "time_s": 40.958333333333336,
-          "a": "/World/Task/Payload/EndPlate1",
-          "b": "/World/envs/env_0/obstacles/obstacle_100"
+        "acceptance": {
+          "base_speed_p10_m_s_min": 0.08,
+          "longest_base_pause_s_max": 0.3,
+          "simultaneous_local_shape_fraction_min": 0.6,
+          "battery_lowering_m_min": 0.25,
+          "connector_retraction_m_min": 0.4,
+          "beam_yaw_span_deg_min": 85
         },
-        "last_interference": {
-          "time_s": 45.68333333333333,
-          "a": "/World/Task/Payload/EndPlate0",
-          "b": "/World/envs/env_0/obstacles/obstacle_100"
-        },
-        "reference": "Carry-entry robot arm and payload transported rigidly by each measured chassis pose",
-        "scope": "Same-route geometry; demonstrates that retaining the entry shape would intersect the overhead structure"
+        "scope": "Measured local arm motion during physical base translation; reference checks are same-route geometric diagnostics"
       },
+      "passage_video_interval_s": [
+        40.2,
+        67.46666666666667
+      ],
+      "poster_video_time_s": 53.81666666666667,
       "video_rendering": {
         "file": "media/task-beam.mp4",
-        "raw": "results/video/coordinated_tasks_v1/beam/video_raw.mp4",
+        "raw": "results/video/distinct_tasks_v2/beam/video_raw.mp4",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": 2475,
-        "raw_frames": 2295,
-        "duration_s": 82.5,
-        "physics_steps": 9180,
+        "frames": 2967,
+        "raw_frames": 2787,
+        "duration_s": 98.9,
+        "physics_steps": 11148,
         "frozen_intro_s": 2,
         "frozen_outro_s": 4,
         "capture": "live every four physics steps; no trajectory replay or time scaling",
         "native_render_width": 1280,
         "native_render_height": 720,
-        "presentation_resolution": "Native 1280x720 render, Lanczos upsampled for 1920x1080 HUD",
-        "detail_view": "Same physical state, separate camera render; no extra physical steps"
+        "presentation_resolution": "Native 1280x720 with FXAA; 1920x1080 caption canvas",
+        "camera": "One fixed side camera throughout the full task",
+        "anti_aliasing": "FXAA",
+        "detail_view": null,
+        "camera_switches": 0,
+        "passage_appearance": "Fitted access panels, vents, fasteners and safety markings; physical passage colliders unchanged"
+      },
+      "render_stability": {
+        "passed": true,
+        "failed": [],
+        "frames_decoded": 2967,
+        "camera_switches": 0,
+        "measured": {
+          "all_frame_global_luminance_max_step": 0.0005205707282913696,
+          "frozen_completion_mean_absolute_pixel_step": 0.00015164335491135716,
+          "frozen_completion_p95_absolute_pixel_step": 0.00032354690483771265,
+          "frozen_completion_global_luminance_max_step": 0.0003120899200439453
+        },
+        "upper_limits": {
+          "all_frame_global_luminance_max_step": 0.02,
+          "frozen_completion_mean_absolute_pixel_step": 0.005,
+          "frozen_completion_p95_absolute_pixel_step": 0.005,
+          "frozen_completion_global_luminance_max_step": 0.002
+        },
+        "scope": "Luminance and pixel-change checks on the rendered scene with captions excluded; complemented by visual review of moving task segments"
       },
       "self_collision_check": {
         "passed": true,
-        "frames_checked": 9180,
-        "saved_physics_frames": 9180,
+        "frames_checked": 11148,
+        "saved_physics_frames": 11148,
         "robot_colliders": 25,
         "arm_related_self_pairs": 216,
         "collisions": []
@@ -685,140 +407,146 @@
           "object_pose": 0.0
         },
         "bitwise_identical": true,
-        "baseline": "results/validation/coordinated_tasks_v1/accepted_baselines/beam",
-        "baseline_report_sha256": "974a9edd0e62cd97d1bf39b3fa7d48fcdb0ae44368a6063f21a74ab5747cb512",
-        "recording_report_sha256": "024468b75e834e9ef184aac6935cd04389bfba07821f7331e70175226250203a",
-        "baseline_duration_s": 76.5,
-        "recording_duration_s": 76.5
-      }
+        "baseline": "results/validation/distinct_tasks_v2/accepted_baselines/beam",
+        "baseline_report_sha256": "7dde063987aba97a144bfb811e156d167b6946297d50615d9c96de3355421021",
+        "recording_report_sha256": "27e0aa1239e4a72029e7239541d22c35251cfb67895df47bdd92bee48c3c70a8",
+        "baseline_duration_s": 92.9,
+        "recording_duration_s": 92.9
+      },
+      "carry_kinematics": null
     },
     {
       "id": "connector",
-      "title": "Power connector delivery and locking",
-      "description": "Pick up the power connector, carry it through the constrained passage, insert it into the port, and complete the 60-degree locking stroke.",
+      "title": "Side cabinet \u00b7 connector locking",
+      "description": "Grasp the connector, retract the arm around a tall side cabinet while driving, then insert it into the port and complete the 60-degree locking stroke. One view change at installation reveals the port and locking stroke.",
+      "presentation": {
+        "passed": true,
+        "file": "results/video/distinct_tasks_v2/connector/presentation.mp4",
+        "output_sha256": "7617dc33c1cf14c188bff1b1e49d6eecf7706bc3e0dc0611d0380001acf14452",
+        "fps": 30,
+        "frames": 2766,
+        "physics_frames": 10344,
+        "all_physics_arrays_bitwise_identical": true,
+        "physics_array_keys": [
+          "links",
+          "payload",
+          "phases",
+          "owners",
+          "link_names"
+        ],
+        "control_state_max_absolute_difference": {
+          "base_xyz": 0.0,
+          "root_pose": 0.0,
+          "arm_q": 0.0,
+          "gripper_q": 0.0,
+          "ee_pose": 0.0,
+          "object_pose": 0.0
+        },
+        "static_scene_sha256": "d7d3faa10f453d5915209fdb3e637357ee9f223300b17bea0e1b3a645edd8c4b",
+        "alternate_source_archive": "results/validation/distinct_tasks_v2/release_sources.tar.gz",
+        "alternate_source_archive_sha256": "8eaf48c1cb3c5c5a57825ac4a1a19ff8f1c6f0c213591903bad00643a7eb1f3d",
+        "alternate_source_and_assets_verified": true,
+        "primary_report_sha256": "69ae6833584601b1d3162f0427e37ef870a29f6038f10c078f9569240c6141ae",
+        "alternate_report_sha256": "e76b6330057be04bddc515ee406ee4c1d43d35c9b8b7f3e8486b1ba725520e24",
+        "camera_switches": 1,
+        "cut_video_time_s": 70.3,
+        "cut_phase": "PREPLACE",
+        "preserves_every_motion_frame": true,
+        "playback_speed": 1,
+        "render_stability": {
+          "passed": true,
+          "frames_decoded": 2766,
+          "camera_switches": 1,
+          "excluded_frame_boundary": 2109,
+          "declared_cut_luminance_step": 0.011724089635854362,
+          "measured": {
+            "all_frame_global_luminance_max_step_excluding_declared_cut": 0.0006939775910363988,
+            "frozen_completion_mean_absolute_pixel_step": 0.00016510329442098737,
+            "frozen_completion_p95_absolute_pixel_step": 0.0002686011721380055,
+            "frozen_completion_global_luminance_max_step": 0.0003578662872314453
+          },
+          "upper_limits": {
+            "all_frame_global_luminance_max_step_excluding_declared_cut": 0.02,
+            "frozen_completion_mean_absolute_pixel_step": 0.005,
+            "frozen_completion_p95_absolute_pixel_step": 0.005,
+            "frozen_completion_global_luminance_max_step": 0.002
+          },
+          "scope": "Exactly one declared installation-view cut; all other frame transitions and the frozen completion are checked"
+        },
+        "segments": [
+          {
+            "source": "results/video/distinct_tasks_v2/connector/video.mp4",
+            "sha256": "e3c887ed9837588eea13ecc66f8ca1737a377c76643e2ae8c9197d6c80c10b68",
+            "first_frame": 0,
+            "end_frame_exclusive": 2109,
+            "view": "robot side: grasp and unobstructed cabinet passage"
+          },
+          {
+            "source": "results/validation/distinct_tasks_v2/occluded_camera_recording/video.mp4",
+            "sha256": "44c2b5d97a071dd3593600f94d7930e335606c6cd2c9851d8da6cf2e3d41e8d2",
+            "first_frame": 2109,
+            "end_frame_exclusive": 2766,
+            "view": "receiver side: insertion, locking, release and withdrawal"
+          }
+        ],
+        "scope": "Two original live recordings of exactly the same measured physical trajectory; one camera cut, no omitted or retimed physical frames"
+      },
       "chapters": [
         {
           "title": "Grasp the object",
           "phase": "GRASP",
-          "simulation_time_s": 21.2,
-          "video_time_s": 23.2
+          "simulation_time_s": 20.0,
+          "video_time_s": 22.0
         },
         {
           "title": "Carry through",
           "phase": "CARRY",
-          "simulation_time_s": 29.3,
-          "video_time_s": 31.3
+          "simulation_time_s": 28.3,
+          "video_time_s": 30.3
+        },
+        {
+          "title": "Avoid the obstacle",
+          "phase": "PASSAGE",
+          "simulation_time_s": 39.483333333333334,
+          "video_time_s": 41.483333333333334
         },
         {
           "title": "Install",
           "phase": "INSTALL",
-          "simulation_time_s": 60.0,
-          "video_time_s": 62.0
+          "simulation_time_s": 69.9,
+          "video_time_s": 71.9
         },
         {
           "title": "Lock the connector",
           "phase": "LOCK",
-          "simulation_time_s": 66.6,
-          "video_time_s": 68.6
+          "simulation_time_s": 76.5,
+          "video_time_s": 78.5
         },
         {
           "title": "Release",
           "phase": "RELEASE",
-          "simulation_time_s": 70.9,
-          "video_time_s": 72.9
+          "simulation_time_s": 80.8,
+          "video_time_s": 82.8
         }
       ],
-      "duration_s": 76.3,
-      "transport": {
-        "duration_s": 29.099999999999998,
-        "simultaneous_motion_s": 25.4,
-        "simultaneous_fraction": 0.872852233676976,
-        "stationary_s": 0.19999999999999574,
-        "stationary_fraction": 0.00687285223367683,
-        "arm_only_s": 0.7000000000000028,
-        "base_only_s": 2.8000000000000007
-      },
-      "loaded_base_path_m": 7.53865667505579,
-      "payload_position_error_m": 0.000538704753580194,
-      "payload_orientation_error_rad": 0.0034169788794660215,
+      "duration_s": 86.2,
+      "loaded_base_path_m": 7.542243717825841,
+      "payload_position_error_m": 0.0003795060452624504,
+      "payload_orientation_error_rad": 0.0034364509958472317,
       "strict_task_success": true,
-      "grasp_events": [
-        {
-          "event": "attached",
-          "time_s": 23.0,
-          "robot": 0,
-          "position_error_m": 0.0006171022108471853,
-          "orientation_error_rad": 0.0015505866790958308,
-          "jaw_opening_m": 0.02260082036858116,
-          "handle_width_m": 0.022,
-          "relative_transform": [
-            [
-              0.9999987984168422,
-              -0.00014734624121771135,
-              0.0015431960201641442,
-              0.0003395361807325692
-            ],
-            [
-              0.00014739862469608685,
-              0.9999999885645503,
-              -3.3831121235112405e-05,
-              -0.00047180172201888304
-            ],
-            [
-              -0.0015431910176284265,
-              3.405854555522038e-05,
-              0.9999988087000397,
-              -0.00020720389886808022
-            ],
-            [
-              0.0,
-              0.0,
-              0.0,
-              1.0
-            ]
-          ],
-          "grasp_frame": [
-            [
-              1.0,
-              0.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              1.0,
-              0.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              1.0,
-              0.0
-            ],
-            [
-              0.0,
-              0.0,
-              0.0,
-              1.0
-            ]
-          ],
-          "pose_jump_m": 4.965068306494546e-16
-        }
-      ],
       "forbidden_collisions": 0,
-      "physics_frames": 9156,
-      "source": "results/video/coordinated_tasks_v1/connector",
-      "video_sha256": "58e785b2b1b44326a773852fb999ba86710b46b1abbcb4148135676359ddb12a",
-      "report_sha256": "51e4e9838caf1a1c7c7bb1d0ed6367fd670a72c77227c28908ea72ac2bf88094",
-      "telemetry_sha256": "bb3650d4261515da5abe791d12556e6315804cef22835420b3e0e71349c74a5a",
+      "physics_frames": 10344,
+      "source": "results/video/distinct_tasks_v2/connector",
+      "video_sha256": "7617dc33c1cf14c188bff1b1e49d6eecf7706bc3e0dc0611d0380001acf14452",
+      "report_sha256": "69ae6833584601b1d3162f0427e37ef870a29f6038f10c078f9569240c6141ae",
+      "telemetry_sha256": "0f254f70451dcb03cd57b5020d866cb5b8e5cf5a7b6017ad79f037f949ff7887",
       "controller": "Frozen PPO approach + coordinated task trajectory + nearest feasible wheel steering; full carried-geometry checks",
       "grasp_model": "gated kinematic rigid attachment; no contact-force or payload-dynamics claim",
       "execution_parameters": {
         "physics_dt": 0.008333333333333333,
         "control_dt": 0.1,
         "solver_position_iterations": 16,
-        "actual_obstacle_count": 103,
+        "actual_obstacle_count": 101,
         "environment": {
           "theme": "lunar",
           "gravity_m_s2": 9.81,
@@ -829,208 +557,129 @@
         },
         "base_control": "wheel_drive"
       },
-      "motion_metrics": {
-        "measurement_hz": 10,
-        "base_speed_threshold_m_s": 0.025,
-        "arm_joint_rate_norm_threshold_rad_s": 0.05,
-        "all_motion": {
-          "duration_s": 76.19999999999999,
-          "simultaneous_motion_s": 38.8,
-          "simultaneous_fraction": 0.5091863517060368,
-          "stationary_s": 4.999999999999998,
-          "stationary_fraction": 0.06561679790026245,
-          "arm_only_s": 23.200000000000003,
-          "base_only_s": 9.199999999999996
-        },
-        "loaded_transport": {
-          "duration_s": 29.099999999999998,
-          "simultaneous_motion_s": 25.4,
-          "simultaneous_fraction": 0.872852233676976,
-          "stationary_s": 0.19999999999999574,
-          "stationary_fraction": 0.00687285223367683,
-          "arm_only_s": 0.7000000000000028,
-          "base_only_s": 2.8000000000000007
-        },
-        "operation": {
-          "duration_s": 12.500000000000007,
-          "simultaneous_motion_s": 4.799999999999997,
-          "simultaneous_fraction": 0.38399999999999956,
-          "stationary_s": 0.5000000000000071,
-          "stationary_fraction": 0.04000000000000055,
-          "arm_only_s": 6.700000000000003,
-          "base_only_s": 0.5
-        },
-        "phase_breakdown": {
-          "APPROACH": {
-            "duration_s": 6.5,
-            "simultaneous_motion_s": 5.699999999999999,
-            "simultaneous_fraction": 0.8769230769230768,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 0.10000000000000053,
-            "base_only_s": 0.6999999999999997
-          },
-          "STOW": {
-            "duration_s": 4.1,
-            "simultaneous_motion_s": 0.10000000000000053,
-            "simultaneous_fraction": 0.024390243902439157,
-            "stationary_s": 0.1999999999999993,
-            "stationary_fraction": 0.04878048780487788,
-            "arm_only_s": 3.8,
-            "base_only_s": 0.0
-          },
-          "DOCK": {
-            "duration_s": 5.6,
-            "simultaneous_motion_s": 0.09999999999999964,
-            "simultaneous_fraction": 0.017857142857142794,
-            "stationary_s": 0.29999999999999893,
-            "stationary_fraction": 0.05357142857142838,
-            "arm_only_s": 0.09999999999999964,
-            "base_only_s": 5.100000000000001
-          },
-          "PREGRASP": {
-            "duration_s": 2.0000000000000018,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 2.0000000000000018,
-            "base_only_s": 0.0
-          },
-          "ALIGN": {
-            "duration_s": 4.599999999999998,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.1999999999999993,
-            "stationary_fraction": 0.043478260869565084,
-            "arm_only_s": 4.399999999999999,
-            "base_only_s": 0.0
-          },
-          "GRASP": {
-            "duration_s": 1.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 1.6999999999999993,
-            "stationary_fraction": 0.9444444444444436,
-            "arm_only_s": 0.10000000000000142,
-            "base_only_s": 0.0
-          },
-          "LIFT": {
-            "duration_s": 1.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 1.8000000000000007,
-            "base_only_s": 0.0
-          },
-          "CLEAR": {
-            "duration_s": 2.8000000000000007,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.10000000000000142,
-            "stationary_fraction": 0.03571428571428621,
-            "arm_only_s": 2.6999999999999993,
-            "base_only_s": 0.0
-          },
-          "CARRY": {
-            "duration_s": 29.099999999999998,
-            "simultaneous_motion_s": 25.4,
-            "simultaneous_fraction": 0.872852233676976,
-            "stationary_s": 0.19999999999999574,
-            "stationary_fraction": 0.00687285223367683,
-            "arm_only_s": 0.7000000000000028,
-            "base_only_s": 2.8000000000000007
-          },
-          "PREPLACE": {
-            "duration_s": 1.6000000000000014,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 1.6000000000000014,
-            "base_only_s": 0.0
-          },
-          "INSTALL": {
-            "duration_s": 6.599999999999994,
-            "simultaneous_motion_s": 4.799999999999997,
-            "simultaneous_fraction": 0.7272727272727275,
-            "stationary_s": 0.10000000000000142,
-            "stationary_fraction": 0.01515151515151538,
-            "arm_only_s": 1.1999999999999957,
-            "base_only_s": 0.5
-          },
-          "LOCK": {
-            "duration_s": 4.300000000000011,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 0.4000000000000057,
-            "stationary_fraction": 0.09302325581395457,
-            "arm_only_s": 3.9000000000000057,
-            "base_only_s": 0.0
-          },
-          "RELEASE": {
-            "duration_s": 1.7999999999999972,
-            "simultaneous_motion_s": 0.0,
-            "simultaneous_fraction": 0.0,
-            "stationary_s": 1.7999999999999972,
-            "stationary_fraction": 1.0,
-            "arm_only_s": 0.0,
-            "base_only_s": 0.0
-          },
-          "WITHDRAW": {
-            "duration_s": 3.5999999999999943,
-            "simultaneous_motion_s": 2.700000000000003,
-            "simultaneous_fraction": 0.750000000000002,
-            "stationary_s": 0.0,
-            "stationary_fraction": 0.0,
-            "arm_only_s": 0.7999999999999972,
-            "base_only_s": 0.09999999999999432
-          }
-        }
-      },
-      "passage_diagnostic": {
+      "passage": {
         "passed": true,
+        "reasons": [],
+        "task": 4,
+        "scenario": "side_cabinet",
+        "metrics": {
+          "corridor_y_m": [
+            -1.75,
+            1.75
+          ],
+          "duration_s": 17.35,
+          "base_speed_p10_m_s": 0.19391745518853637,
+          "simultaneous_local_shape_time_s": 13.941666666666666,
+          "simultaneous_local_shape_fraction": 0.8035542747358309,
+          "longest_base_pause_s": 0.0,
+          "longest_simultaneous_interval_s": 5.491666666666729,
+          "tcp_excursion_in_base_m": [
+            0.6403938415566951,
+            0.11574204061855042,
+            0.21511695418718824
+          ],
+          "wrist_yaw_span_deg": 63.474026069975686,
+          "yaw_definition": "Unwrapped atan2(R_relative[1,0], R_relative[0,0]); nominal grasp rotation defines zero",
+          "thresholds": {
+            "base_m_s": 0.08,
+            "local_tcp_m_s": 0.025,
+            "local_angular_rad_s": 0.12
+          }
+        },
+        "geometry_reference": {
+          "fixed_entry_shape": {
+            "interference_frames": 759,
+            "first": {
+              "time_s": 44.96666666666667,
+              "a": "/World/Task/Payload/LockRing",
+              "b": "/World/envs/env_0/obstacles/obstacle_100"
+            },
+            "last": {
+              "time_s": 51.28333333333333,
+              "a": "/World/Task/Payload/LockRing",
+              "b": "/World/envs/env_0/obstacles/obstacle_100"
+            }
+          },
+          "fixed_wrist_at_actual_tcp": {
+            "interference_frames": 0,
+            "first": null,
+            "last": null
+          }
+        },
         "actual_forbidden_collisions": 0,
-        "actual_frames_checked": 9156,
-        "reference_frames_tested": 3492,
-        "reference_interference_frames": 170,
-        "reference_interference_duration_s": 1.4166666666666667,
-        "first_interference": {
-          "time_s": 42.641666666666666,
-          "a": "/World/Task/Payload/LockRing",
-          "b": "/World/envs/env_0/obstacles/obstacle_100"
+        "acceptance": {
+          "base_speed_p10_m_s_min": 0.08,
+          "longest_base_pause_s_max": 0.3,
+          "simultaneous_local_shape_fraction_min": 0.6,
+          "battery_lowering_m_min": 0.25,
+          "connector_retraction_m_min": 0.4,
+          "beam_yaw_span_deg_min": 85
         },
-        "last_interference": {
-          "time_s": 44.05,
-          "a": "/World/Task/Payload/LockRing",
-          "b": "/World/envs/env_0/obstacles/obstacle_100"
-        },
-        "reference": "Carry-entry robot arm and payload transported rigidly by each measured chassis pose",
-        "scope": "Same-route geometry; demonstrates that retaining the entry shape would intersect the overhead structure"
+        "scope": "Measured local arm motion during physical base translation; reference checks are same-route geometric diagnostics"
       },
+      "passage_video_interval_s": [
+        41.483333333333334,
+        58.833333333333336
+      ],
+      "poster_video_time_s": 50.141666666666666,
       "video_rendering": {
         "file": "media/task-connector.mp4",
-        "raw": "results/video/coordinated_tasks_v1/connector/video_raw.mp4",
+        "raw": "results/video/distinct_tasks_v2/connector/video_raw.mp4",
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "frames": 2469,
-        "raw_frames": 2289,
-        "duration_s": 82.3,
-        "physics_steps": 9156,
+        "frames": 2766,
+        "raw_frames": 2586,
+        "duration_s": 92.2,
+        "physics_steps": 10344,
         "frozen_intro_s": 2,
         "frozen_outro_s": 4,
         "capture": "live every four physics steps; no trajectory replay or time scaling",
-        "native_render_width": 1280,
-        "native_render_height": 720,
-        "presentation_resolution": "Native 1280x720 render, Lanczos upsampled for 1920x1080 HUD",
-        "detail_view": "Same physical state, separate camera render; no extra physical steps"
+        "presentation_resolution": "1920x1080 caption canvas; native resolution specified per fixed-view segment",
+        "camera": "Two fixed views; one cut to the receiving fixture at installation",
+        "anti_aliasing": "FXAA",
+        "detail_view": null,
+        "camera_switches": 1,
+        "passage_appearance": "Fitted access panels, vents, fasteners and safety markings; physical passage colliders unchanged",
+        "native_render_segments": [
+          {
+            "first_frame": 0,
+            "end_frame_exclusive": 2109,
+            "width": 1280,
+            "height": 720
+          },
+          {
+            "first_frame": 2109,
+            "end_frame_exclusive": 2766,
+            "width": 1440,
+            "height": 810
+          }
+        ]
+      },
+      "render_stability": {
+        "passed": true,
+        "frames_decoded": 2766,
+        "camera_switches": 1,
+        "excluded_frame_boundary": 2109,
+        "declared_cut_luminance_step": 0.011724089635854362,
+        "measured": {
+          "all_frame_global_luminance_max_step_excluding_declared_cut": 0.0006939775910363988,
+          "frozen_completion_mean_absolute_pixel_step": 0.00016510329442098737,
+          "frozen_completion_p95_absolute_pixel_step": 0.0002686011721380055,
+          "frozen_completion_global_luminance_max_step": 0.0003578662872314453
+        },
+        "upper_limits": {
+          "all_frame_global_luminance_max_step_excluding_declared_cut": 0.02,
+          "frozen_completion_mean_absolute_pixel_step": 0.005,
+          "frozen_completion_p95_absolute_pixel_step": 0.005,
+          "frozen_completion_global_luminance_max_step": 0.002
+        },
+        "scope": "Exactly one declared installation-view cut; all other frame transitions and the frozen completion are checked"
       },
       "self_collision_check": {
         "passed": true,
-        "frames_checked": 9156,
-        "saved_physics_frames": 9156,
+        "frames_checked": 10344,
+        "saved_physics_frames": 10344,
         "robot_colliders": 25,
         "arm_related_self_pairs": 216,
         "collisions": []
@@ -1046,19 +695,17 @@
           "object_pose": 0.0
         },
         "bitwise_identical": true,
-        "baseline": "results/validation/coordinated_tasks_v1/continuous_steering/connector",
-        "baseline_report_sha256": "76565eca50ce52444abbe5a432f0bf688820fd9a6a94b43b689295c39dd91aa4",
-        "recording_report_sha256": "51e4e9838caf1a1c7c7bb1d0ed6367fd670a72c77227c28908ea72ac2bf88094",
-        "baseline_duration_s": 76.3,
-        "recording_duration_s": 76.3
-      }
+        "baseline": "results/validation/distinct_tasks_v2/accepted_baselines/connector",
+        "baseline_report_sha256": "3a1c00a3bc20c1770a5f21557a669c50b44b4c3133d4c737b7b030b6fae767b8",
+        "recording_report_sha256": "69ae6833584601b1d3162f0427e37ef870a29f6038f10c078f9569240c6141ae",
+        "baseline_duration_s": 86.2,
+        "recording_duration_s": 86.2
+      },
+      "carry_kinematics": null
     }
   ],
-  "scope": "Three selected complete manipulation tasks using a hybrid task controller",
+  "scope": "Three selected complete manipulation tasks with distinct physical passage geometries",
   "playback": "Original 30 fps / 1x speed; 2 s frozen introduction and 4 s frozen completion",
-  "motion_thresholds": {
-    "base_translation_m_s": 0.025,
-    "arm_joint_rate_norm_rad_s": 0.05
-  },
-  "reference": "Archived reaching-only experiments and their paper remain separately identified"
+  "motion_measurement": "120 Hz measured chassis and TCP poses; arm translation and rotation expressed in the measured chassis frame",
+  "reference": "Archived reaching experiments and their manuscript remain separately identified"
 }

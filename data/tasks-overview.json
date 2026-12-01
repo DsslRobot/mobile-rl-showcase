@@ -1,98 +1,38 @@
 {
-  "scope": "Selected excerpts from the three complete recordings; original speed within each excerpt",
-  "output_sha256": "b3f64e0371047066e529f80aa4d8952d1d862da69435995efaeef29385f83948",
+  "scope": "Three uninterrupted obstacle passages; cuts only between tasks; original simulation speed",
+  "output_sha256": "cd744208359df91f492076a401d4bc70c4bf589cc55a2051746a414f5aa55dd6",
   "fps": 30,
-  "frames": 1416,
+  "frames": 1783,
   "cuts": [
     {
       "task": "battery",
-      "stage": "grasp_and_lift",
-      "source_video_sha256": "a14a8cf8cff70027a53439644fc9474efd6099f83364edac6bfa4132d6a2b294",
-      "source_start_s": 23.2,
-      "source_end_s": 27.2,
-      "source_first_frame": 696,
-      "source_end_frame_exclusive": 816,
-      "frames": 120
-    },
-    {
-      "task": "battery",
-      "stage": "loaded_passage",
-      "source_video_sha256": "a14a8cf8cff70027a53439644fc9474efd6099f83364edac6bfa4132d6a2b294",
-      "source_start_s": 42.266666666666666,
-      "source_end_s": 48.266666666666666,
-      "source_first_frame": 1268,
-      "source_end_frame_exclusive": 1448,
-      "frames": 180
-    },
-    {
-      "task": "battery",
-      "stage": "installation_and_release",
-      "source_video_sha256": "a14a8cf8cff70027a53439644fc9474efd6099f83364edac6bfa4132d6a2b294",
-      "source_start_s": 65.8,
-      "source_end_s": 70.8,
-      "source_first_frame": 1974,
-      "source_end_frame_exclusive": 2124,
-      "frames": 150
+      "stage": "uninterrupted_obstacle_passage",
+      "source_video_sha256": "682d37fda3050b2f3a6fccaf3cf456b5093ecb763f0df15d8c14c504175e0c2a",
+      "source_start_s": 39.43333333333333,
+      "source_end_s": 54.233333333333334,
+      "source_first_frame": 1183,
+      "source_end_frame_exclusive": 1627,
+      "frames": 444
     },
     {
       "task": "beam",
-      "stage": "grasp_and_lift",
-      "source_video_sha256": "2331acfb11f83e3b448d42faff4f57acd688c8ebb08c1a77f246f59cb1f3d8f7",
-      "source_start_s": 23.2,
-      "source_end_s": 27.2,
-      "source_first_frame": 696,
-      "source_end_frame_exclusive": 816,
-      "frames": 120
-    },
-    {
-      "task": "beam",
-      "stage": "loaded_passage",
-      "source_video_sha256": "2331acfb11f83e3b448d42faff4f57acd688c8ebb08c1a77f246f59cb1f3d8f7",
-      "source_start_s": 40.93333333333333,
-      "source_end_s": 49.7,
-      "source_first_frame": 1228,
-      "source_end_frame_exclusive": 1491,
-      "frames": 263
-    },
-    {
-      "task": "beam",
-      "stage": "installation_and_release",
-      "source_video_sha256": "2331acfb11f83e3b448d42faff4f57acd688c8ebb08c1a77f246f59cb1f3d8f7",
-      "source_start_s": 70.1,
-      "source_end_s": 75.1,
-      "source_first_frame": 2103,
-      "source_end_frame_exclusive": 2253,
-      "frames": 150
+      "stage": "uninterrupted_obstacle_passage",
+      "source_video_sha256": "7e5db76353bc3a3f68894946a38c8b225fdebe08cd41ccd20306dddcdefb0a29",
+      "source_start_s": 40.2,
+      "source_end_s": 67.46666666666667,
+      "source_first_frame": 1206,
+      "source_end_frame_exclusive": 2024,
+      "frames": 818
     },
     {
       "task": "connector",
-      "stage": "grasp_and_lift",
-      "source_video_sha256": "58e785b2b1b44326a773852fb999ba86710b46b1abbcb4148135676359ddb12a",
-      "source_start_s": 23.2,
-      "source_end_s": 27.2,
-      "source_first_frame": 696,
-      "source_end_frame_exclusive": 816,
-      "frames": 120
-    },
-    {
-      "task": "connector",
-      "stage": "loaded_passage",
-      "source_video_sha256": "58e785b2b1b44326a773852fb999ba86710b46b1abbcb4148135676359ddb12a",
-      "source_start_s": 42.63333333333333,
-      "source_end_s": 48.06666666666667,
-      "source_first_frame": 1279,
-      "source_end_frame_exclusive": 1442,
-      "frames": 163
-    },
-    {
-      "task": "connector",
-      "stage": "installation_and_release",
-      "source_video_sha256": "58e785b2b1b44326a773852fb999ba86710b46b1abbcb4148135676359ddb12a",
-      "source_start_s": 69.9,
-      "source_end_s": 74.9,
-      "source_first_frame": 2097,
-      "source_end_frame_exclusive": 2247,
-      "frames": 150
+      "stage": "uninterrupted_obstacle_passage",
+      "source_video_sha256": "7617dc33c1cf14c188bff1b1e49d6eecf7706bc3e0dc0611d0380001acf14452",
+      "source_start_s": 41.46666666666667,
+      "source_end_s": 58.833333333333336,
+      "source_first_frame": 1244,
+      "source_end_frame_exclusive": 1765,
+      "frames": 521
     }
   ]
 }

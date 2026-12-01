@@ -1,6 +1,6 @@
 {
-  "revision": "coordinated_manipulation_v1",
-  "purpose": "Restore grasp, carried-object obstacle passage and installation using the established lunar task assets.",
+  "revision": "distinct_manipulation_v2",
+  "purpose": "Three geometrically distinct passages integrated into complete grasp, transport and installation tasks.",
   "tasks": [
     {
       "id": 1,
@@ -28,6 +28,22 @@
       "battery_and_connector_insertion_speed_m_s": 0.075,
       "beam_insertion_speed_m_s": 0.035,
       "connector_lock_rate_rad_s": 0.25
+    },
+    "battery_transport": {
+      "reference": "Continuous joint path solved from USD joint-chain poses, evaluated from measured chassis progress with 0.08 m lead",
+      "joint_reference_rate_limit_rad_s": 0.785,
+      "path_knots": 261,
+      "maximum_planning_position_residual_m": 0.002,
+      "maximum_planning_orientation_residual_rad": 0.01,
+      "execution": "Original physical position drives; robot and payload swept checks and 120 Hz measured geometry audit",
+      "online_fk_agreement_position_m": 0.003,
+      "online_fk_agreement_orientation_rad": 0.03
+    },
+    "transport_reference_speed_m_s": {
+      "battery": 0.24,
+      "connector": 0.2,
+      "beam_in_corridor": 0.12,
+      "beam_outside_corridor": 0.22
     }
   },
   "grasp": {
@@ -47,14 +63,25 @@
     "minimum_loaded_base_path_m": 4
   },
   "motion_measurements": {
-    "sample_hz": 10,
-    "base_speed_threshold_m_s": 0.025,
-    "arm_joint_rate_norm_threshold_rad_s": 0.05,
-    "transport_stationary_fraction_limit": 0.1,
-    "transport_simultaneous_fraction_minimum": 0.15,
-    "fractions_weighted_by_measured_inter_sample_time": true
+    "sample_hz": 120,
+    "corridor_base_y_m": [
+      -1.75,
+      1.75
+    ],
+    "base_speed_threshold_m_s": 0.08,
+    "base_speed_p10_min_m_s": 0.08,
+    "longest_base_pause_max_s": 0.3,
+    "local_tcp_speed_threshold_m_s": 0.025,
+    "local_angular_speed_threshold_rad_s": 0.12,
+    "simultaneous_fraction_min": 0.6,
+    "minimum_excursions": {
+      "battery_local_height_m": 0.25,
+      "connector_local_retraction_m": 0.4,
+      "beam_local_yaw_deg": 85
+    },
+    "definition": "Base speed above threshold AND either base-relative TCP translation or base-relative tool rotation above threshold, evaluated on the same measured 120 Hz interval."
   },
-  "passage_diagnostic": "Transport the carry-entry arm and payload shape along measured chassis poses and check intersection with the added gantry; actual states must independently remain clear.",
+  "passage_diagnostic": "Actual shapes must remain clear in all 120 Hz frames. Carry-entry arm and payload transported along the measured route must intersect the new obstacle. The truss additionally requires interference when the actual TCP translation is retained but wrist orientation is fixed.",
   "recording": {
     "physics_hz": 120,
     "video_fps": 30,
@@ -67,8 +94,30 @@
       1920,
       1080
     ],
-    "upscale": "Lanczos for presentation and crisp HUD",
-    "gripper_view": "Separate camera render of the same unchanged physical state"
+    "upscale": "Lanczos caption canvas",
+    "camera": {
+      "battery": "Fixed low oblique view through the overhead passage",
+      "beam": "Fixed oblique view of both uprights",
+      "connector": "Two fixed source cameras; one presentation cut at PREPLACE (70.3 s in video) to expose insertion and locking"
+    },
+    "anti_aliasing": "FXAA",
+    "camera_switches": {
+      "battery": 0,
+      "beam": 0,
+      "connector_presentation": 1
+    },
+    "overview": "Three uninterrupted obstacle passages; edits occur only between tasks.",
+    "connector_presentation": {
+      "source_trajectory_requirement": "All measured 120 Hz arrays and all control-state fields must be bitwise identical",
+      "cut_frame_30_fps": 2109,
+      "cut_video_time_s": 70.3,
+      "preserve_all_motion_frames": true,
+      "alternate_native_resolution": [
+        1440,
+        810
+      ],
+      "source_archive": "results/validation/distinct_tasks_v2/release_sources.tar.gz"
+    }
   },
   "research_scope": "Task-level hybrid demonstration; separate from the archived Maskable PPO reaching ablations. No retrained policy or frictional payload-dynamics claim.",
   "execution": {
@@ -78,9 +127,120 @@
     "seed": 1234,
     "gravity_m_s2": 9.81,
     "rock_obstacles": 100,
-    "added_gantry_colliders": 3,
     "solver_position_iterations": 16,
     "base_actuation": "Original steering position drives and wheel velocity drives",
-    "work_area": "Level central work area with lunar visual assets"
-  }
+    "work_area": "Level central work area with lunar visual assets",
+    "new_obstacles": {
+      "battery": "Low ceiling and two supports",
+      "connector": "Tall side cabinet",
+      "beam": "Two staggered uprights; one existing rock shifted laterally to avoid obstacle overlap"
+    },
+    "passage_geometry": {
+      "battery": [
+        {
+          "name": "low_ceiling",
+          "type": "box",
+          "position": [
+            1.45,
+            0,
+            1.47
+          ],
+          "half_size": [
+            1.4,
+            0.18,
+            0.11
+          ],
+          "yaw": 0.0,
+          "radius": 0.0
+        },
+        {
+          "name": "ceiling_support_near",
+          "type": "box",
+          "position": [
+            -0.01,
+            0,
+            0.79
+          ],
+          "half_size": [
+            0.06,
+            0.18,
+            0.79
+          ],
+          "yaw": 0.0,
+          "radius": 0.0
+        },
+        {
+          "name": "ceiling_support_far",
+          "type": "box",
+          "position": [
+            2.91,
+            0,
+            0.79
+          ],
+          "half_size": [
+            0.06,
+            0.18,
+            0.79
+          ],
+          "yaw": 0.0,
+          "radius": 0.0
+        }
+      ],
+      "beam": [
+        {
+          "name": "first_upright",
+          "type": "box",
+          "position": [
+            0.47,
+            -0.85,
+            0.95
+          ],
+          "half_size": [
+            0.06,
+            0.06,
+            0.95
+          ],
+          "yaw": 0.0,
+          "radius": 0.0
+        },
+        {
+          "name": "second_upright",
+          "type": "box",
+          "position": [
+            0.53,
+            0.85,
+            0.95
+          ],
+          "half_size": [
+            0.06,
+            0.06,
+            0.95
+          ],
+          "yaw": 0.0,
+          "radius": 0.0
+        }
+      ],
+      "connector": [
+        {
+          "name": "side_cabinet",
+          "type": "box",
+          "position": [
+            0.44,
+            0,
+            0.925
+          ],
+          "half_size": [
+            0.39,
+            0.55,
+            0.925
+          ],
+          "yaw": 0.0,
+          "radius": 0.0
+        }
+      ]
+    },
+    "geometry_units": "World-frame box centers and half extents in metres; yaw in radians",
+    "battery_ceiling_underside_m": 1.36
+  },
+  "development": "Development runs, including failed low-ceiling and wrist-tracking candidates, are retained separately. These are selected demonstrations, not a success-rate experiment."
 }
