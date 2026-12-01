@@ -1,0 +1,86 @@
+{
+  "revision": "coordinated_manipulation_v1",
+  "purpose": "Restore grasp, carried-object obstacle passage and installation using the established lunar task assets.",
+  "tasks": [
+    {
+      "id": 1,
+      "kind": "battery",
+      "outcome": "Grasp, transport, insert and release a battery module"
+    },
+    {
+      "id": 3,
+      "kind": "beam",
+      "outcome": "Grasp, transport and assemble a complete crossbeam"
+    },
+    {
+      "id": 4,
+      "kind": "connector",
+      "outcome": "Grasp, transport, insert, rotate 60 degrees and release a connector"
+    }
+  ],
+  "controller": {
+    "approach": "Existing frozen u128 PPO checkpoint",
+    "transport": "Measured-progress continuous task trajectory with simultaneous wheel and arm targets",
+    "steering": "Choose the nearest feasible theta + k*pi and signed rolling speed under measured +/-120-degree hardware limits",
+    "local_operations": "Existing bounded precision IK and physical jaw motors",
+    "safety": "Original task geometry guard for robot, payload and fixtures; physical contacts and independent 120 Hz geometry replay",
+    "precision_motion": {
+      "battery_and_connector_insertion_speed_m_s": 0.075,
+      "beam_insertion_speed_m_s": 0.035,
+      "connector_lock_rate_rad_s": 0.25
+    }
+  },
+  "grasp": {
+    "model": "Pose-gated kinematic attachment",
+    "position_gate_m": 0.012,
+    "orientation_gate_rad": 0.06,
+    "handle_width_m": 0.022,
+    "jaw_opening_interval_m": [
+      0.018,
+      0.027
+    ]
+  },
+  "placement": {
+    "position_gate_m": 0.012,
+    "orientation_gate_rad": 0.04,
+    "minimum_withdrawal_m": 0.15,
+    "minimum_loaded_base_path_m": 4
+  },
+  "motion_measurements": {
+    "sample_hz": 10,
+    "base_speed_threshold_m_s": 0.025,
+    "arm_joint_rate_norm_threshold_rad_s": 0.05,
+    "transport_stationary_fraction_limit": 0.1,
+    "transport_simultaneous_fraction_minimum": 0.15,
+    "fractions_weighted_by_measured_inter_sample_time": true
+  },
+  "passage_diagnostic": "Transport the carry-entry arm and payload shape along measured chassis poses and check intersection with the added gantry; actual states must independently remain clear.",
+  "recording": {
+    "physics_hz": 120,
+    "video_fps": 30,
+    "playback_speed": 1,
+    "native_render_resolution": [
+      1280,
+      720
+    ],
+    "presentation_resolution": [
+      1920,
+      1080
+    ],
+    "upscale": "Lanczos for presentation and crisp HUD",
+    "gripper_view": "Separate camera render of the same unchanged physical state"
+  },
+  "research_scope": "Task-level hybrid demonstration; separate from the archived Maskable PPO reaching ablations. No retrained policy or frictional payload-dynamics claim.",
+  "execution": {
+    "simulator": "Isaac Sim 6.0.0.1 / GPU PhysX",
+    "physics_hz": 120,
+    "control_hz": 10,
+    "seed": 1234,
+    "gravity_m_s2": 9.81,
+    "rock_obstacles": 100,
+    "added_gantry_colliders": 3,
+    "solver_position_iterations": 16,
+    "base_actuation": "Original steering position drives and wheel velocity drives",
+    "work_area": "Level central work area with lunar visual assets"
+  }
+}
