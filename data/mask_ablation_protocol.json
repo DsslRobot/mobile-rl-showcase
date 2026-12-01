@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "frozen_before_outcomes": "2026-12-01T09:09:20.851308+00:00",
+  "purpose": "Supplementary direct deployment-mask intervention, registered after primary-grid execution began and before these nine outcomes",
+  "scenes": [
+    "gantry",
+    "baffle",
+    "thermal"
+  ],
+  "start_y_offsets_m": [
+    -0.05,
+    0.0,
+    0.05
+  ],
+  "targets": "unchanged archived target in each scene",
+  "variants": {
+    "unmasked": "Same full controller with all categorical actions selectable and the invalid-action/empty-mask execution override disabled. IK bounds, direction-selective braking, recovery actors and physical collision termination remain active."
+  },
+  "episodes": 9,
+  "max_control_steps": 1200,
+  "physics_hz": 120,
+  "control_hz": 10,
+  "seed": 183001,
+  "success": "position error < 0.02 m, rotation error < 0.15 rad, TCP speed < 0.05 m/s; no collision or invalid state",
+  "collision": "unmodified WholeBodyEnv termination: forbidden contact peak > 0.5 N or geometric base collision",
+  "primary_outcomes": [
+    "success count",
+    "collision count",
+    "timeout count"
+  ],
+  "secondary_outcomes": [
+    "completion time",
+    "base travel",
+    "arm angular variation",
+    "active-axis positive joint work",
+    "emergency fraction",
+    "recovery usage"
+  ],
+  "energy_channel": "Projected joint reactions times joint velocity at 120 Hz; report as joint-port work, not electrical energy or isolated drive energy",
+  "pairing": "Every variant uses all nine fixed tasks; completed-only costs reported with denominators; paired differences use mutually successful tasks only",
+  "interpretation": "Deterministic local initial-condition study. No IID generalization intervals; no best-seed filtering. Failed episodes remain in outcome counts.",
+  "smoke_tests": "Separate short integration checks, excluded from the 36 primary episodes",
+  "primary_reference": "paper/ablation_protocol.json"
+}
