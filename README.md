@@ -10,6 +10,8 @@ The task system combines a frozen PPO approach policy with coordinated task traj
 
 The earlier reaching-only demonstrations remain separately labeled. Their interactive geometry, 45-episode physical intervention study, vector figures and manuscript report the archived research controller. The new manipulation recordings are not counted as additional episodes in that study.
 
+The known-pose lidar study replaces simulator obstacle queries with an independent static reconstruction. The selected controller completes 9/9 original tasks, 28/30 development replays and 28/30 fresh frozen-candidate confirmation tasks (93.3%), with zero sensor collision or invalid-state terminations. Its same-configuration privileged-geometry control completes 9/9. The two fresh failures are timeouts. The earlier failed confirmation and every declared development candidate remain in `data/sensor_results.json`; the protocol is in `data/sensor_success_protocol.json`. These are deterministic local initial offsets in the same three scenes, using ideal first-return scans, supplied poses and explicitly declared geometric recovery. The sensor results do not validate online exploration or replace the scope of the earlier videos.
+
 The research implementation and complete archives are in [DsslRobot/mobile_rl](https://github.com/DsslRobot/mobile_rl), subject to repository access. This repository contains the public presentation artifacts only.
 
 GitHub Actions deploys this buildless site to Pages. For local video seeking, use a server with HTTP Range support, such as `python -m RangeHTTPServer 8766` after installing `RangeHTTPServer`. A basic server without range requests cannot accurately preview video scrubbing.
