@@ -82,13 +82,16 @@
     video.src=`media/task-${scene}.mp4`;video.poster=`media/task-${scene}-poster.jpg`;videoPending=2;
     const root=`data/mapping/full-${scene}/`;$('source-link').href=root+'manifest.json';
     try{
-      const initial=await get(root+'manifest.json');if(current!==token)return;manifest=initial;
+      const initial=await get(root+'manifest.json?v=full-map-bundle-20261203');if(current!==token)return;manifest=initial;
       capacity=Math.max(manifest.points,2000000);bind(buffer);gl.bufferData(gl.ARRAY_BUFFER,capacity*16,gl.DYNAMIC_DRAW);
       $('timeline').max=manifest.duration_s;$('timeline').min=-.01;
+      const bundle=manifest.frames_bundle?await get(root+manifest.frames_bundle):null;
+      if(current!==token)return;
+      if(bundle&&(!Array.isArray(bundle)||bundle.length!==manifest.frames))throw Error('扫描序列不完整');
       while(current===token){
         const end=manifest.frames;
         for(let start=loaded;start<end;start+=6){
-          const packets=await Promise.all(Array.from({length:Math.min(6,end-start)},(_,j)=>get(root+`frame_${String(start+j).padStart(5,'0')}.json`)));
+          const packets=bundle?bundle.slice(start,start+6):await Promise.all(Array.from({length:Math.min(6,end-start)},(_,j)=>get(root+`frame_${String(start+j).padStart(5,'0')}.json`)));
           if(current!==token)return;
           for(const f of packets){
             const vertices=new Float32Array(f.points.length*4);f.points.forEach((p,j)=>{vertices.set(p,j*4);vertices[j*4+3]=f.time;for(let k=0;k<3;k++){bounds[0][k]=Math.min(bounds[0][k],p[k]);bounds[1][k]=Math.max(bounds[1][k],p[k]);}});
