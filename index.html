@@ -9,7 +9,8 @@
   <meta property="og:image" content="media/task-battery-poster.jpg?v=distinct-v2-20261201">
   <meta name="theme-color" content="#0b1420">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=distinct-v2-20261201"><script src="app.js" defer></script><script src="tasks.js?v=distinct-v2-20261201" defer></script>
+  <link rel="stylesheet" href="style.css?v=mapping-20261203"><script src="app.js" defer></script><script src="tasks.js?v=distinct-v2-20261201" defer></script>
+  <script src="mapping.js?v=mapping-20261203" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,7 +20,30 @@
   <div class="eyebrow">MOBILE MANIPULATION · EXECUTION-AWARE LEARNING</div>
   <h1>Grasp. Carry. Install.<br><em>Reconfigure on the move.</em></h1>
   <div class="hero-bottom"><p>Lower a battery under a beam. Turn a truss between offset uprights.<br class="desktop"> Retract a connector past a cabinet. The chassis advances<br class="desktop"> while the arm adapts the carried assembly to each obstacle.</p><div class="hero-actions"><a class="button primary" href="#tasks">Watch the complete tasks</a><a class="text-link" href="paper/manuscript.pdf?v=071f7afda769">Read the manuscript</a><a class="text-link sensor-hero-link" href="#sensor-study">Sensor results: 93.3% (28/30)</a></div></div>
+  <div class="hero-showcase">
   <figure class="hero-figure"><video id="task-overview" controls muted loop playsinline preload="metadata" poster="media/task-battery-poster.jpg?v=distinct-v2-20261201" width="1920" height="1080" aria-label="Three uninterrupted obstacle passages: lowering, turning and retraction during chassis motion"><source src="media/tasks-overview.mp4?v=distinct-v2-20261201" type="video/mp4"></video><figcaption><span>LOWER · TURN · RETRACT / THREE CONTINUOUS PASSAGES</span><span>1× speed · cuts between tasks · <a href="data/tasks-overview.json?v=distinct-v2-20261201">provenance</a></span></figcaption></figure>
+  <aside class="mapping-card" aria-labelledby="mapping-title">
+    <div class="mapping-heading"><div><span class="mapping-eyebrow">FROM SCANS TO STRUCTURE</span><h2 id="mapping-title">The reconstructed world.</h2></div><a class="mapping-info" href="#sensor-study" aria-label="Read the sensor reconstruction study">i</a></div>
+    <div class="mapping-tabs" role="tablist" aria-label="Reconstructed scene">
+      <button id="map-tab-gantry" role="tab" aria-selected="true" aria-controls="mapping-panel" data-map-scene="gantry">Gantry</button>
+      <button id="map-tab-baffle" role="tab" aria-selected="false" aria-controls="mapping-panel" tabindex="-1" data-map-scene="baffle">Baffle</button>
+      <button id="map-tab-thermal" role="tab" aria-selected="false" aria-controls="mapping-panel" tabindex="-1" data-map-scene="thermal">Thermal</button>
+    </div>
+    <div id="mapping-panel" role="tabpanel" aria-labelledby="map-tab-gantry">
+      <div class="mapping-stage">
+        <canvas id="mapping-canvas" tabindex="0" role="img" aria-label="Gantry reconstructed surface. Drag or use arrow keys to rotate. Use plus and minus to zoom."></canvas>
+        <div class="mapping-stage-label"><span>OBSERVED SURFACE</span><span id="mapping-scene-label">Low gantry</span></div>
+        <div class="mapping-scale" aria-label="Color represents height from zero to 2.2 meters"><span>2.2 m</span><i></i><span>0 m</span></div>
+        <p id="mapping-status" role="status">Loading reconstruction…</p>
+        <div class="mapping-hint">Drag to orbit · + / − to zoom</div>
+      </div>
+      <div class="mapping-controls"><div role="group" aria-label="Map camera view"><button data-map-view="orbit" class="active" aria-pressed="true">3D</button><button data-map-view="top" aria-pressed="false">Top</button><button data-map-view="front" aria-pressed="false">Front</button></div><button id="mapping-reset" aria-label="Reset reconstruction camera">Reset view</button></div>
+      <div class="mapping-metrics"><div><strong id="mapping-poses">—</strong><span>survey poses</span></div><div><strong id="mapping-resolution">—</strong><span>surface grid</span></div><div><strong id="mapping-points">—</strong><span>displayed points</span></div></div>
+    </div>
+    <p class="mapping-footnote">Independent sensor study · static map, supplied poses.<br><a id="mapping-source" href="data/mapping/gantry.json" download>Reconstruction data</a><span> · </span><a href="#sensor-study">Study &amp; results</a></p>
+    <noscript><a href="figures/sensor_reconstruction.svg">View the reconstructed surfaces</a></noscript>
+  </aside>
+  </div>
   <div class="scene-strip" aria-label="Three distinct obstacle geometries">
     <a href="#tasks" data-focus-task="battery"><img src="media/task-battery-poster.jpg?v=distinct-v2-20261201" alt="Battery lowered under the overhead beam during the recorded passage" width="1920" height="1080"><strong>Low ceiling</strong><span>Lower the battery while driving</span></a>
     <a href="#tasks" data-focus-task="beam"><img src="media/task-beam-poster.jpg?v=distinct-v2-20261201" alt="Carried truss turning between the two offset uprights" width="1920" height="1080"><strong>Staggered uprights</strong><span>Turn the truss while driving</span></a>
