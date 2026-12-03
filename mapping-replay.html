@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LunarBot · 全场景逐帧建图</title>
+  <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="mapping-replay.css?v=full-map-20261203">
+  <script src="mapping-replay.js?v=full-map-20261203" defer></script>
+</head>
+<body>
+<header><a href="index.html">DSSL / LUNARBOT</a><span>传感器扫描回放</span></header>
+<main>
+  <div class="intro"><div><p class="eyebrow">SCAN BY SCAN / FULL WORKCELL</p><h1>走过的地方，逐步成图。</h1><p>看见岩石、横梁和两侧工作架如何被扫描。亮点是这一帧的新观测，青色轨迹连接传感器位置。</p></div><a href="index.html#sensor-study">查看独立建图实验 ↗</a></div>
+  <div class="scene-tabs" role="group" aria-label="任务场景">
+    <button data-scene="battery" aria-pressed="true">01 电池 · 低横梁</button><button data-scene="beam" aria-pressed="false">02 桁架 · 立柱</button><button data-scene="connector" aria-pressed="false">03 接头 · 侧柜</button>
+  </div>
+  <div class="workspace">
+    <section class="map-panel" aria-label="累积点云地图">
+      <div class="map-top"><span id="map-mode">累积扫描点云</span><span id="frame-label">准备扫描数据…</span></div>
+      <canvas id="replay-canvas" tabindex="0" aria-label="三维扫描地图；拖动旋转，滚轮缩放，方向键旋转，加减键缩放"></canvas>
+      <div id="load-status" role="status">正在读取完整场景扫描…</div>
+      <div class="view-tools"><button data-view="local" aria-pressed="true">工作区</button><button data-view="full" aria-pressed="false">全范围</button><button data-view="top" aria-pressed="false">俯视</button><button id="reset-view">重置</button><button id="dim-ground" aria-pressed="true">淡化地面</button></div>
+      <div class="map-key"><span><i class="key-new"></i>本帧新增</span><span><i class="key-map"></i>已观测表面</span><span><i class="key-path"></i>扫描轨迹</span><span>拖动旋转 · Shift 拖动平移 · 滚轮缩放</span></div>
+    </section>
+    <aside>
+      <div class="video-wrap"><video id="replay-video" muted playsinline preload="metadata" poster="media/task-battery-poster.jpg" aria-label="对应任务录像"></video><span>对应时刻的任务录像</span></div>
+      <div class="metrics"><div><strong id="point-count">0</strong><span>累计地图点</span></div><div><strong id="scan-count">0</strong><span>已融合扫描</span></div><div><strong>4 cm</strong><span>表面点去重网格</span></div><div><strong>12 m</strong><span>单帧测距上限</span></div></div>
+      <div class="coverage"><h2>这一帧扫到了什么</h2><div id="return-counts">等待扫描</div><p>只显示射线首个可见表面。被遮挡、超出量程或未被射线命中的部分，仍然留空。</p></div>
+      <p class="scope">按记录的机器人位姿重新模拟扫描，再逐帧回放。包括可见岩石、地形和工作架；已知位姿、理想激光，不代表在线 SLAM。视频和点云来自相同任务场景与运动记录。</p>
+    </aside>
+  </div>
+  <section class="playback" aria-label="扫描播放控制">
+    <div class="transport"><button id="play" disabled>播放建图</button><button id="restart" disabled>从头开始</button><button id="show-all" disabled>完整地图</button><label>速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label><output id="time-label">0.0 / 0.0 s</output></div>
+    <input id="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="扫描回放时间" disabled>
+    <div class="timeline-caption"><span>空白地图 → 观测累积</span><span id="phase">等待扫描</span><a id="source-link" href="data/mapping/full-battery/manifest.json">扫描来源与参数 ↗</a></div>
+  </section>
+  <p class="notes">为什么旧版只有横梁？旧图来自单独的简化实验，并裁切到横向 ±0.8 m。此处改用完整任务场景的首回波扫描，不再裁切地图。4 cm 是点云去重尺度，并非测量精度；细小碎石可能因角分辨率、遮挡或去重而未能单独分辨。任务场景中隐藏的装饰碎石不作为可见表面。</p>
+</main>
+</body>
+</html>

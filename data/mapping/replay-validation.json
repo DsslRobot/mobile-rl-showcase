@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "scan_audits": [
+    {
+      "scene": "battery",
+      "frames": 153,
+      "points": 251009,
+      "points_outside_old_crop": 220726,
+      "observed_returns": {
+        "rocks": 291136,
+        "fixtures": 351993
+      },
+      "bounds_m": [
+        [
+          -11.4218,
+          -15.9504,
+          -0.1402
+        ],
+        [
+          14.7478,
+          14.0367,
+          1.5799
+        ]
+      ]
+    },
+    {
+      "scene": "beam",
+      "frames": 187,
+      "points": 268962,
+      "points_outside_old_crop": 236912,
+      "observed_returns": {
+        "rocks": 352010,
+        "fixtures": 104319
+      },
+      "bounds_m": [
+        [
+          -11.425,
+          -15.9284,
+          -0.1403
+        ],
+        [
+          14.7478,
+          14.0382,
+          1.8992
+        ]
+      ]
+    },
+    {
+      "scene": "connector",
+      "frames": 174,
+      "points": 255904,
+      "points_outside_old_crop": 227461,
+      "observed_returns": {
+        "rocks": 325078,
+        "fixtures": 314561
+      },
+      "bounds_m": [
+        [
+          -11.4229,
+          -15.9854,
+          -0.1402
+        ],
+        [
+          14.7478,
+          14.0389,
+          1.8496
+        ]
+      ]
+    }
+  ],
+  "browser_checks": [
+    {
+      "scene": "battery",
+      "width": 1440,
+      "points": 251009,
+      "rewind_removes_future_points": true,
+      "empty_start": true,
+      "play_pause": true,
+      "video_time_alignment": true,
+      "no_horizontal_overflow": true
+    },
+    {
+      "scene": "beam",
+      "width": 1440,
+      "points": 268962,
+      "rewind_removes_future_points": true,
+      "empty_start": true,
+      "play_pause": true,
+      "video_time_alignment": true,
+      "no_horizontal_overflow": true
+    },
+    {
+      "scene": "connector",
+      "width": 1440,
+      "points": 255904,
+      "rewind_removes_future_points": true,
+      "empty_start": true,
+      "play_pause": true,
+      "video_time_alignment": true,
+      "no_horizontal_overflow": true
+    },
+    {
+      "scene": "battery",
+      "width": 390,
+      "points": 251009,
+      "rewind_removes_future_points": true,
+      "empty_start": true,
+      "play_pause": true,
+      "video_time_alignment": true,
+      "no_horizontal_overflow": true
+    },
+    {
+      "scene": "beam",
+      "width": 390,
+      "points": 268962,
+      "rewind_removes_future_points": true,
+      "empty_start": true,
+      "play_pause": true,
+      "video_time_alignment": true,
+      "no_horizontal_overflow": true
+    },
+    {
+      "scene": "connector",
+      "width": 390,
+      "points": 255904,
+      "rewind_removes_future_points": true,
+      "empty_start": true,
+      "play_pause": true,
+      "video_time_alignment": true,
+      "no_horizontal_overflow": true
+    }
+  ],
+  "homepage": {
+    "passed": true,
+    "checks": [
+      {
+        "width": 1440,
+        "iframe": {
+          "height": 864,
+          "content": 864,
+          "width": 1226,
+          "contentWidth": 1226
+        },
+        "scenes": 3,
+        "overview_playback": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "iframe": {
+          "height": 1135,
+          "content": 1135,
+          "width": 320,
+          "contentWidth": 320
+        },
+        "scenes": 3,
+        "overview_playback": true,
+        "errors": []
+      }
+    ]
+  }
+}
