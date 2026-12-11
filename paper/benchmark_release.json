@@ -2,13 +2,16 @@
   "status": "completed",
   "scope": "Acta Astronautica-format research manuscript and supplement",
   "artifacts": {
-    "paper/manuscript.pdf": "ce63137af7a560297c751182ca49603bfc95a40a01ecc06c7259cdf7cbfb5613",
-    "paper/source.zip": "eda2a628657082b60105bf7717b8586a6b05f57882b41048fd034e6ba54e4fe4",
-    "paper/supplement.pdf": "18968948e4ae4fc7c9e3cb493481611bc14833cf9493cffa116d5baf067069bc",
+    "paper/manuscript.pdf": "84d948a37252d5dac5f93eb6f5c06a80ac67d822ebb18a34fd134a8a9f2a4579",
+    "paper/source.zip": "bb07fb0f9185a85752cf781579319c433c43bbf3d1e95f84709db43e7e633c47",
+    "paper/supplement.pdf": "855b1dbf6d53348b08478e0458f0390865ac9a6e330403a04b9400a72598be98",
     "paper/metric_statistics.csv": "eb1eec946f7e29580bd137c09936ef1bf3692f91c0ac8d2202e799264bbfe90f",
-    "paper/submission.pdf": "edd772da779a75df4ef1daf52fa38e32a54ce926e24fa8bc31cd009a946b5128"
+    "paper/submission.pdf": "d100f9688eab6eab7ad620e3c0226c17876e157d69c522eb7dc3031224a6da13",
+    "paper/system_teaser.pdf": "5e11afcba89561cf15da472dc672fc37fa85bcc772204077af870af6cb205ffc",
+    "paper/action_mask_case.pdf": "5ea0d448d795bbc8f7de6287e8d7b248f08006db6062b3306778a7ac4ccdcb75",
+    "paper/system_teaser.png": "d8720babfff3fde660903e75fccb48c90d95c5a08d520be3cc37e345d6fba319"
   },
-  "source_review_manifest_sha256": "8c3f49d2ae3e47fd0e2fee03fa1d7f3bbfd7cc4b8bffa97cf76ef0830b8912c3",
+  "source_review_manifest_sha256": "77a7c6e05422fe13d2cffa00a5f771fd312e6262ff3a2d27f700fb9292e44af2",
   "training_seeds": 3,
   "task_executions": 14850,
   "timing_load": "shared"
