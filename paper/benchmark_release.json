@@ -2,17 +2,17 @@
   "status": "completed",
   "scope": "Acta Astronautica-format research manuscript and supplement",
   "artifacts": {
-    "paper/manuscript.pdf": "f66a5b0f7feb37c11e84529aa6272a8b51400c39078404855d195b18acade38b",
-    "paper/source.zip": "64adb84574e04fba306705fd2acbc25e484c9fc17d3ba66931df4ff9029abad8",
-    "paper/supplement.pdf": "e4e114a324f97af8dddba47f6e037fa8d8ad82f1f6f5bb519ab251b36c5970dd",
+    "paper/manuscript.pdf": "2887c5bc5fe78bbbd1f1ca63a8d9d0dfe9f5268974c549e37e798efe522654ff",
+    "paper/source.zip": "8097bdf4b20a751cdc0bbd427f8a6670456deec33fb7ab96a3589dd971908373",
+    "paper/supplement.pdf": "a34971ea088f7148931010090c6d309c823105106e1f9e692e32620c0237ea79",
     "paper/metric_statistics.csv": "eb1eec946f7e29580bd137c09936ef1bf3692f91c0ac8d2202e799264bbfe90f",
-    "paper/submission.pdf": "c474f081bf336cd03d4c8c26de89b43129fc40848d4f0a28b33ac5a5be04ecd1",
-    "paper/system_teaser.pdf": "5875317a5d535c4aa2fd4a08a15493932bde834bbf6a5efc5024fe35c21491e1",
-    "paper/action_mask_case.pdf": "bbac813f20a75f58b497b36ad664755ba88b31b833581397f1dd841d161e7811",
-    "paper/system_teaser.png": "bed5b6a452aab7a58ac8c09a119734bfe8563a02af5307566206658c98f50ce8",
-    "paper/action_mask_case.png": "a252e368307c202acffeac876a6a6da91f97a78360f0d4012d9c9241cbd5cff6"
+    "paper/submission.pdf": "c02a4737ff758f6a3d10771bdb5fea9b93a0a9c72ecd09533cae26cbdae6df6c",
+    "paper/system_teaser.pdf": "f47480ff6626242959028502a629410d7bc8a75691dbadaea29dd94353f673b6",
+    "paper/action_mask_case.pdf": "46c70040fe1ccb42fa0320b287b4917783d8dc37ab03e76ad63b91702b82aa9f",
+    "paper/system_teaser.png": "c74efe4742f20991ceeba50653e29b07ede99efd4baf58aeaf7e1cf351e6b867",
+    "paper/action_mask_case.png": "620705f02c1ade5559ac38cc932b2bd5d447eba078b09d9d4f8def55867b7210"
   },
-  "source_review_manifest_sha256": "28db617c334b591234db1446c07e53292444eb1a845ae0172e81f1ae05a6f13b",
+  "source_review_manifest_sha256": "16fe8e013d036e96a664d2dc0802c7dbbd88dab6d02b07d21000c29e19513473",
   "training_seeds": 3,
   "task_executions": 14850,
   "timing_load": "shared"
