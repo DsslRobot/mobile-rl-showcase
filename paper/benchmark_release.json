@@ -1,13 +1,14 @@
 {
   "status": "completed",
-  "scope": "Benchmark experimental-results review and supplement",
+  "scope": "Acta Astronautica-format research manuscript and supplement",
   "artifacts": {
-    "paper/manuscript.pdf": "fd47a0a4dc1080a9ba5a07f61ce5063a07ecc153c1b623e8bc8afaf7ccb90401",
-    "paper/source.zip": "a3401b96d0c91b7624e3c5a7a19713e7d89b2073363ecc16116b48e87ec6ff07",
-    "paper/supplement.pdf": "744e2555771848916ab3a39bdf511f9e4c425c4e0891e487e241cf3e805a5332",
-    "paper/metric_statistics.csv": "eb1eec946f7e29580bd137c09936ef1bf3692f91c0ac8d2202e799264bbfe90f"
+    "paper/manuscript.pdf": "ce63137af7a560297c751182ca49603bfc95a40a01ecc06c7259cdf7cbfb5613",
+    "paper/source.zip": "eda2a628657082b60105bf7717b8586a6b05f57882b41048fd034e6ba54e4fe4",
+    "paper/supplement.pdf": "18968948e4ae4fc7c9e3cb493481611bc14833cf9493cffa116d5baf067069bc",
+    "paper/metric_statistics.csv": "eb1eec946f7e29580bd137c09936ef1bf3692f91c0ac8d2202e799264bbfe90f",
+    "paper/submission.pdf": "edd772da779a75df4ef1daf52fa38e32a54ce926e24fa8bc31cd009a946b5128"
   },
-  "source_review_manifest_sha256": "9b6d86e62897bffdadae7b41e650fdb6376b79ad55834584ca475e2bd5369f0f",
+  "source_review_manifest_sha256": "8c3f49d2ae3e47fd0e2fee03fa1d7f3bbfd7cc4b8bffa97cf76ef0830b8912c3",
   "training_seeds": 3,
   "task_executions": 14850,
   "timing_load": "shared"
