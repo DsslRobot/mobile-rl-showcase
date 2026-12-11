@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "scope": "Benchmark experimental-results review and supplement",
+  "artifacts": {
+    "paper/manuscript.pdf": "fd47a0a4dc1080a9ba5a07f61ce5063a07ecc153c1b623e8bc8afaf7ccb90401",
+    "paper/source.zip": "a3401b96d0c91b7624e3c5a7a19713e7d89b2073363ecc16116b48e87ec6ff07",
+    "paper/supplement.pdf": "744e2555771848916ab3a39bdf511f9e4c425c4e0891e487e241cf3e805a5332",
+    "paper/metric_statistics.csv": "eb1eec946f7e29580bd137c09936ef1bf3692f91c0ac8d2202e799264bbfe90f"
+  },
+  "source_review_manifest_sha256": "9b6d86e62897bffdadae7b41e650fdb6376b79ad55834584ca475e2bd5369f0f",
+  "training_seeds": 3,
+  "task_executions": 14850,
+  "timing_load": "shared"
+}
